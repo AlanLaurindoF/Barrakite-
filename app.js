@@ -140,14 +140,22 @@
   function nextTide() {
     // Tabela embutida (dezembro/2026, Fortaleza — Porto de Mucuripe).
     var tides = [
-      { d: 3, h: 0, m: 3, label: 'Preia-mar de 2,3 m (03/12, 0:03)' },
-      { d: 3, h: 6, m: 18, label: 'Baixa-mar de 0,7 m (03/12, 6:18)' },
-      { d: 3, h: 12, m: 35, label: 'Preia-mar de 2,3 m (03/12, 12:35)' },
-      { d: 3, h: 18, m: 46, label: 'Baixa-mar de 0,8 m (03/12, 18:46)' },
       { d: 4, h: 1, m: 5, label: 'Preia-mar de 2,3 m (04/12, 1:05)' },
       { d: 4, h: 7, m: 15, label: 'Baixa-mar de 0,7 m (04/12, 7:15)' },
       { d: 4, h: 13, m: 28, label: 'Preia-mar de 2,4 m (04/12, 13:28)' },
-      { d: 4, h: 19, m: 43, label: 'Baixa-mar de 0,7 m (04/12, 19:43)' }
+      { d: 4, h: 19, m: 43, label: 'Baixa-mar de 0,7 m (04/12, 19:43)' },
+      { d: 5, h: 2, m: 1, label: 'Preia-mar de 2,3 m (05/12, 2:01)' },
+      { d: 5, h: 8, m: 3, label: 'Baixa-mar de 0,7 m (05/12, 8:03)' },
+      { d: 5, h: 14, m: 15, label: 'Preia-mar de 2,5 m (05/12, 14:15)' },
+      { d: 5, h: 20, m: 31, label: 'Baixa-mar de 0,6 m (05/12, 20:31)' },
+      { d: 6, h: 2, m: 50, label: 'Preia-mar de 2,4 m (06/12, 2:50)' },
+      { d: 6, h: 8, m: 46, label: 'Baixa-mar de 0,6 m (06/12, 8:46)' },
+      { d: 6, h: 15, m: 1, label: 'Preia-mar de 2,5 m (06/12, 15:01)' },
+      { d: 6, h: 21, m: 15, label: 'Baixa-mar de 0,5 m (06/12, 21:15)' },
+      { d: 7, h: 3, m: 30, label: 'Preia-mar de 2,4 m (07/12, 3:30)' },
+      { d: 7, h: 9, m: 24, label: 'Baixa-mar de 0,6 m (07/12, 9:24)' },
+      { d: 7, h: 15, m: 41, label: 'Preia-mar de 2,6 m (07/12, 15:41)' },
+      { d: 7, h: 21, m: 56, label: 'Baixa-mar de 0,4 m (07/12, 21:56)' }
     ];
     var now = new Date();
     var el = document.getElementById('next-tide');
@@ -156,7 +164,7 @@
       var t = new Date(2026, 11, tides[i].d, tides[i].h, tides[i].m);
       if (t > now) { el.textContent = 'Próxima maré: ' + tides[i].label + '.'; return; }
     }
-    el.textContent = 'Próxima maré: consulte a tabela acima — esta versão cobre 03 e 04/12/2026.';
+    el.textContent = 'Próxima maré: consulte a tabela acima — esta versão cobre 04 a 07/12/2026.';
   }
 
   // ---------- Downwind GPS ----------
