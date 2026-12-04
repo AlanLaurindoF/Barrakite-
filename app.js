@@ -74,7 +74,13 @@
           cur.temperature_2m != null ? Math.round(cur.temperature_2m) + ' °C' : '--';
         document.getElementById('kite-rec').textContent = kiteSuggestion(knots);
         if (detail) {
-          detail.textContent = 'Vento medido agora na Praia da Barra do Ceará. ' +
+          var timeLabel = '';
+          if (cur.time) {
+            timeLabel = 'Medição das ' + String(cur.time).slice(11, 16) +
+              ' (horário de Fortaleza) · ';
+          }
+          detail.textContent = timeLabel +
+            'Vento ao vivo na Praia da Barra do Ceará, atualizado a cada 5 minutos. ' +
             'Sem internet, o vento ao vivo não atualiza — a maré abaixo continua disponível.';
         }
         renderHourly(data.hourly);
@@ -119,7 +125,7 @@
       col.className = 'bar-col';
       var val = document.createElement('span');
       val.className = 'bar-val';
-      val.textContent = Math.round(x.knots);
+      val.textContent = x.knots.toFixed(1).replace('.', ',');
       var bar = document.createElement('div');
       bar.className = 'bar';
       bar.style.height = Math.max(8, Math.round((x.knots / max) * 80)) + 'px';
@@ -133,7 +139,7 @@
     });
     var bestItem = items.reduce(function (a, b) { return b.knots > a.knots ? b : a; }, items[0]);
     best.textContent = 'Melhor janela nas próximas horas: por volta das ' + bestItem.hour +
-      'h, com cerca de ' + Math.round(bestItem.knots) + ' nós.';
+      'h, com cerca de ' + bestItem.knots.toFixed(1).replace('.', ',') + ' nós.';
   }
 
   // ---------- Maré: próxima maré ----------
@@ -382,4 +388,6 @@
   loadConditions();
   nextTide();
   renderRankings();
+  // Atualiza o vento e a próxima maré a cada 5 minutos.
+  setInterval(function () { loadConditions(); nextTide(); }, 5 * 60 * 1000);
 })();
