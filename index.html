@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B5FA5">
+  <meta name="description" content="BarraKite — app da guarderia de kite na Praia da Barra do Ceará, Fortaleza – CE. Vento em nós, tábua de maré, GPS de downwind, ranking de saltos e serviços da guarderia.">
+  <title>BarraKite — Praia da Barra do Ceará</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo" aria-label="BarraKite">
+      <span class="logo-barra">BARRA</span><span class="logo-kite">KITE</span>
+    </div>
+    <p class="tagline">SEU APP DE KITESURF</p>
+    <p class="spot">Praia da Barra do Ceará · Fortaleza – CE</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Seções do app">
+    <button class="tab active" data-tab="condicoes" role="tab" aria-selected="true">Condições</button>
+    <button class="tab" data-tab="downwind" role="tab" aria-selected="false">Downwind GPS</button>
+    <button class="tab" data-tab="rankings" role="tab" aria-selected="false">Rankings</button>
+    <button class="tab" data-tab="guarderia" role="tab" aria-selected="false">Guarderia</button>
+  </nav>
+
+  <main>
+    <!-- ================= CONDIÇÕES ================= -->
+    <section id="tab-condicoes" class="panel active" role="tabpanel">
+      <div class="card hero-wind">
+        <h2>Vento agora</h2>
+        <p class="wind-now"><span id="wind-knots">--</span> <small>nós</small></p>
+        <p id="wind-detail" class="muted">Carregando vento ao vivo da Praia da Barra do Ceará…</p>
+        <div class="wind-grid">
+          <div><span class="label">Rajada</span><strong id="wind-gust">--</strong></div>
+          <div><span class="label">Direção</span><strong id="wind-dir">--</strong></div>
+          <div><span class="label">Ondas</span><strong id="wave-height">--</strong></div>
+          <div><span class="label">Temperatura</span><strong id="air-temp">--</strong></div>
+        </div>
+        <p class="muted small">Fonte: Open-Meteo (vento) · atualização ao abrir o app.</p>
+      </div>
+
+      <div class="card">
+        <h2>Melhor janela e kite sugerido</h2>
+        <p id="best-window" class="muted">Calculando a melhor janela do dia…</p>
+        <p id="kite-rec" class="kite-rec">—</p>
+      </div>
+
+      <div class="card">
+        <h2>Vento hora a hora (nós)</h2>
+        <div id="hourly-chart" class="chart" aria-label="Gráfico de vento hora a hora"></div>
+        <p class="muted small">Horas no horário de Fortaleza (America/Fortaleza).</p>
+      </div>
+
+      <div class="card">
+        <h2>Tábua de maré — Fortaleza (Porto de Mucuripe)</h2>
+        <p class="muted small">Tabela de dezembro/2026 (tabuademares.com). Marés em metros.</p>
+        <h3>Hoje — 03/12/2026 <span class="badge">coef. 58</span></h3>
+        <table class="tide-table">
+          <thead><tr><th>Hora</th><th>Altura</th><th>Tipo</th></tr></thead>
+          <tbody>
+            <tr><td>0:03</td><td>2,3 m</td><td>Preia-mar</td></tr>
+            <tr><td>6:18</td><td>0,7 m</td><td>Baixa-mar</td></tr>
+            <tr><td>12:35</td><td>2,3 m</td><td>Preia-mar</td></tr>
+            <tr><td>18:46</td><td>0,8 m</td><td>Baixa-mar</td></tr>
+          </tbody>
+        </table>
+        <h3>Amanhã — 04/12/2026 <span class="badge">coef. 62</span></h3>
+        <table class="tide-table">
+          <thead><tr><th>Hora</th><th>Altura</th><th>Tipo</th></tr></thead>
+          <tbody>
+            <tr><td>1:05</td><td>2,3 m</td><td>Preia-mar</td></tr>
+            <tr><td>7:15</td><td>0,7 m</td><td>Baixa-mar</td></tr>
+            <tr><td>13:28</td><td>2,4 m</td><td>Preia-mar</td></tr>
+            <tr><td>19:43</td><td>0,7 m</td><td>Baixa-mar</td></tr>
+          </tbody>
+        </table>
+        <p id="next-tide" class="next-tide">Próxima maré: —</p>
+      </div>
+
+      <div class="card install-card">
+        <h2>Instale o BarraKite no seu celular</h2>
+        <p><strong>Android (Chrome):</strong> toque no menu ⋮ do navegador e depois em “Instalar app” ou “Adicionar à tela inicial”.</p>
+        <p><strong>iPhone (Safari):</strong> toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>
+        <p class="muted small">Depois é só tocar no ícone na tela inicial, igual a um app normal. Sem App Store e sem Play Store.</p>
+      </div>
+    </section>
+
+    <!-- ================= DOWNWIND ================= -->
+    <section id="tab-downwind" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Downwind GPS</h2>
+        <p class="muted">Crie um grupo, compartilhe o código com os amigos e acompanhe a trilha e os km neste aparelho. Nesta versão pública, cada aparelho acompanha a própria trilha.</p>
+        <div class="field">
+          <label for="group-name">Nome do grupo</label>
+          <input id="group-name" type="text" placeholder="Ex.: Downwind da Barra">
+        </div>
+        <div class="btn-row">
+          <button id="btn-create-group" class="btn primary">Criar grupo</button>
+        </div>
+        <div class="field">
+          <label for="group-code-input">Entrar com código (4 caracteres)</label>
+          <input id="group-code-input" type="text" maxlength="4" placeholder="Ex.: A7K2">
+        </div>
+        <div class="btn-row">
+          <button id="btn-join-group" class="btn">Entrar no grupo</button>
+        </div>
+        <p id="group-status" class="group-status">Nenhum grupo ativo.</p>
+      </div>
+
+      <div class="card">
+        <h2>Sua trilha</h2>
+        <p class="track-distance"><span id="track-km">0,00</span> <small>km</small></p>
+        <p class="muted">Posição atual: <span id="current-pos">—</span></p>
+        <div class="btn-row">
+          <button id="btn-start-track" class="btn primary">Iniciar rastreamento</button>
+          <button id="btn-stop-track" class="btn" disabled>Parar</button>
+        </div>
+        <p id="track-status" class="muted">O rastreamento pede permissão de GPS do navegador. Você pode negar — o resto do app continua funcionando.</p>
+        <ul id="track-log" class="track-log"></ul>
+      </div>
+    </section>
+
+    <!-- ================= RANKINGS ================= -->
+    <section id="tab-rankings" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Registrar salto e distância</h2>
+        <p class="muted">Os registros ficam salvos neste aparelho durante a sessão (localStorage).</p>
+        <div class="field">
+          <label for="rec-name">Seu nome</label>
+          <input id="rec-name" type="text" placeholder="Ex.: Alan">
+        </div>
+        <div class="field">
+          <label for="rec-jump">Salto mais alto (m)</label>
+          <input id="rec-jump" type="number" step="0.1" min="0" placeholder="Ex.: 9,5">
+        </div>
+        <div class="field">
+          <label for="rec-distance">Distância do downwind (km)</label>
+          <input id="rec-distance" type="number" step="0.1" min="0" placeholder="Ex.: 18,0">
+        </div>
+        <div class="btn-row">
+          <button id="btn-save-record" class="btn primary">Salvar registro</button>
+        </div>
+        <p id="record-feedback" class="feedback" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h2>Maior salto</h2>
+        <ol id="rank-jump" class="rank-list"></ol>
+      </div>
+
+      <div class="card">
+        <h2>Maior distância</h2>
+        <ol id="rank-distance" class="rank-list"></ol>
+      </div>
+
+      <div class="card">
+        <h2>Registros recentes</h2>
+        <ul id="recent-records" class="recent-list"></ul>
+      </div>
+    </section>
+
+    <!-- ================= GUARDERIA ================= -->
+    <section id="tab-guarderia" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Onde estamos</h2>
+        <p><strong>Guarderia BarraKite</strong><br>Av. Costa Oeste — Praia da Barra do Ceará, Fortaleza – CE (na foz do Rio Ceará).</p>
+        <div class="btn-row">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Praia+da+Barra+do+Cear%C3%A1+Fortaleza+CE" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Praia+da+Barra+do+Cear%C3%A1+Fortaleza+CE" target="_blank" rel="noopener">Ver no mapa</a>
+          <a class="btn whatsapp" href="https://wa.me/5585992542919?text=Ol%C3%A1!%20Vim%20pelo%20app%20BarraKite." target="_blank" rel="noopener">WhatsApp da guarderia</a>
+        </div>
+      </div>
+
+      <div class="card highlight">
+        <h2>Já é cliente? Peça para montar seu kite</h2>
+        <p class="muted">Preencha e o pedido abre no WhatsApp da guarderia com a mensagem pronta.</p>
+        <div class="field">
+          <label for="kite-name">Seu nome</label>
+          <input id="kite-name" type="text" placeholder="Ex.: Alan">
+        </div>
+        <div class="field">
+          <label for="kite-size">Tamanho do kite (m)</label>
+          <input id="kite-size" type="number" step="1" min="1" max="20" placeholder="Ex.: 12">
+        </div>
+        <div class="field">
+          <label for="kite-when">Dia e horário que quer pronto</label>
+          <input id="kite-when" type="text" placeholder="Ex.: hoje, às 14h">
+        </div>
+        <label class="check"><input id="kite-board" type="checkbox"> Montar a prancha junto</label>
+        <label class="check"><input id="kite-harness" type="checkbox"> Montar o trapézio junto</label>
+        <div class="btn-row">
+          <button id="btn-kite-request" class="btn primary">Enviar pedido no WhatsApp</button>
+        </div>
+        <p id="kite-feedback" class="feedback" role="status"></p>
+      </div>
+
+      <div class="card">
+        <h2>Outros serviços</h2>
+        <p class="muted">Guarda de equipamento, aluguel, aulas, apoio/resgate no downwind e reparo.</p>
+        <div class="field">
+          <label for="svc-name">Seu nome</label>
+          <input id="svc-name" type="text" placeholder="Ex.: Alan">
+        </div>
+        <div class="field">
+          <label for="svc-type">Serviço</label>
+          <select id="svc-type">
+            <option>Guarda de equipamento</option>
+            <option>Aluguel de equipamento</option>
+            <option>Aula de kitesurf</option>
+            <option>Apoio / resgate no downwind</option>
+            <option>Reparo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="svc-details">Detalhes</label>
+          <input id="svc-details" type="text" placeholder="Ex.: preciso de prancha para amanhã de manhã">
+        </div>
+        <div class="field">
+          <label for="svc-date">Data</label>
+          <input id="svc-date" type="text" placeholder="Ex.: 04/12/2026">
+        </div>
+        <div class="btn-row">
+          <button id="btn-svc-request" class="btn primary">Enviar no WhatsApp</button>
+        </div>
+        <p id="svc-feedback" class="feedback" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BarraKite · Guarderia de kite — Praia da Barra do Ceará, Fortaleza – CE</p>
+    <p class="muted small">Versão pública: vento ao vivo via Open-Meteo; maré de dezembro/2026 embutida; rankings e trilhas ficam neste aparelho.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
